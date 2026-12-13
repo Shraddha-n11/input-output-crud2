@@ -1,0 +1,26 @@
+<h2 class="text-center mt-5 mb-4 text -white bg-info">Blog CRUD</h2>
+<div class="container">
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <app-blog-form
+                [onEditBlog]="editblog"
+                (newblogObj)="OntodoAdd($event)"
+                (updateblogObj)="Updatetodo($event)">
+            </app-blog-form>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <app-blog-card
+                [blogs]="blogsArr"
+                (emitNewblog)="onEditTodo($event)"
+                (Removeblog)="onRemovetodo($event)">
+            </app-blog-card>
+
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,42 @@
+<div class="card">
+    <div class="card-header shadow alert alert-dark">
+        <p class="text-center">Student Details</p>
+
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+        <table class=" table table-bordered">
+            <thead>
+                <tr>
+                    <th>SrNo.</th>
+                    <th>Firstname</th>
+                    <th>Email</th>
+                    <th>Contact</th>
+                    <th>Course</th>
+                    <th>Edit</th>
+                    <th>Remove</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let student of studentArr; let i=index">
+                    <td>{{i+1}}</td>
+                    <td>{{student.fname}}</td>
+                    <td>{{student.email}}</td>
+                    <td>{{student.mobile}}</td>
+                    <td>{{student.course}}</td>
+                    <td><button mat-mini-fab color="primary"
+                        (click)="onEdit(student.stdId)">
+  <mat-icon>edit</mat-icon>
+</button>
+</td>   
+<td><button mat-mini-fab color="warn"
+    (click)="onRemove(student.stdId)"
+    [disabled]="editId === student.stdId">
+  <mat-icon>delete</mat-icon>
+</button></td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>

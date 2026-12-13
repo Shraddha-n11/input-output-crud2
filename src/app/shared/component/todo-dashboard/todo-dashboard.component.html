@@ -1,0 +1,17 @@
+<h2 class="text-center bg-primary">TODO CRUD</h2>
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <app-todo-form 
+            [onEditTodo]="edittodo"
+            (newTodoObj)="OntodoAdd($event)"
+            (updateTodoObj)="Updatetodo($event)"></app-todo-form>
+        </div>
+        <div class="col-md-6">
+            <app-todo-list
+            [todos]="todosArr"
+            (emitNewtodo)="onEditTodo($event)"
+            (Removetodo)="onRemovetodo($event)"></app-todo-list>
+        </div>
+    </div>
+</div>
